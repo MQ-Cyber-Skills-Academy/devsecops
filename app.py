@@ -12,6 +12,8 @@ vuln = int(os.getenv('vulnerable', 1))
 alive = int(os.getenv('tokentimetolive', 60))
 
 
-# start the app with port 5000 and debug on!
+# start the app on loopback by default for local dev (Docker/cloud overrides VAMPI_HOST=0.0.0.0)
 if __name__ == '__main__':
-    vuln_app.run(host='0.0.0.0', port=5000, debug=True)
+    host = os.getenv('VAMPI_HOST', '127.0.0.1')
+    port = int(os.getenv('VAMPI_PORT', 5000))
+    vuln_app.run(host=host, port=port, debug=True)
